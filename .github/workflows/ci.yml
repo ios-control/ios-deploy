@@ -1,0 +1,63 @@
+name: CI Test
+
+on:
+  push:
+    branches:
+      - 'master'
+      - '[0-9]+.x'
+      - '[0-9]+.[0-9]+.x'
+    paths-ignore:
+      - '**.md'
+
+  pull_request:
+    branches:
+      - '*'
+    paths-ignore:
+      - '**.md'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Xcode ${{ matrix.versions.xcode-version }} Test
+    runs-on: ${{ matrix.versions.os-version }}
+    continue-on-error: true
+
+    env:
+      default_xcode-version: latest-stable
+
+    strategy:
+      matrix:
+        versions:
+          - os-version: macos-15
+            xcode-version: 16.x
+
+          - os-version: macos-26
+            xcode-version: 26.x
+
+          - os-version: xcode-27
+            xcode-version: 27.x
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: ${{ matrix.versions.xcode-version == '' && env.default_xcode-version || matrix.versions.xcode-version }}
+
+      - name: Run Environment Information
+        run: |
+          node --version
+          npm --version
+          xcodebuild -version
+
+      - name: Run npm install
+        run: npm it
