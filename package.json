@@ -21,7 +21,7 @@
     "eslint-plugin-standard": "^3.1.0"
   },
   "scripts": {
-    "preinstall": "./src/scripts/check_reqs.js && xcodebuild",
+    "preinstall": "./src/scripts/check_reqs.sh && xcodebuild",
     "build-test": "npm run pycompile && xcodebuild test -scheme ios-deploy-tests",
     "eslint": "eslint src/scripts/*.js",
     "test": "npm run eslint && npm run build-test",
