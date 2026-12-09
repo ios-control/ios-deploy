@@ -327,6 +327,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=*27.*]" = 12.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				OTHER_LDFLAGS = (
@@ -382,6 +383,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=*27.*]" = 12.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				OTHER_LDFLAGS = (
 					"-framework",
@@ -413,6 +415,7 @@
 				INFOPLIST_FILE = "src/ios-deploy-tests/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=*27.*]" = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.phonegap.ios-deploy-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
@@ -426,6 +429,7 @@
 				INFOPLIST_FILE = "src/ios-deploy-tests/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				"MACOSX_DEPLOYMENT_TARGET[sdk=*27.*]" = 12.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.phonegap.ios-deploy-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
